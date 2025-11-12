@@ -1,0 +1,4 @@
+github.com/frankbraun/ledger-go v0.0.0-20251112124948-0041bb09a793 h1:ea5kQJvnSawGYBoUirqSiuw5OtJBvX4GeRkV+pPfkoQ=
+github.com/frankbraun/ledger-go v0.0.0-20251112124948-0041bb09a793/go.mod h1:1TZkUBn+0vKPe0Vujqj4sJnI/Q9HSb+DAxVbgFivFbY=
+github.com/frankbraun/ledger-go v1.0.0 h1:R+JmF3kCaiMcqFemDrShu8tD6YamdHvOGQB9jbiR4BY=
+github.com/frankbraun/ledger-go v1.0.0/go.mod h1:1TZkUBn+0vKPe0Vujqj4sJnI/Q9HSb+DAxVbgFivFbY=
