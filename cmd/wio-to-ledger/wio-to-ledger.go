@@ -202,6 +202,7 @@ outer:
 
 func wioToLedger(
 	verbose bool,
+	noVAT bool,
 	accountMap map[string]string,
 	filenames []string,
 ) error {
@@ -280,7 +281,7 @@ func wioToLedger(
 					if err != nil {
 						return err
 					}
-					if !calcVAT {
+					if !calcVAT || noVAT {
 						// normal entry without VAT calculation
 						entry.Accounts = append(entry.Accounts, ledger.LedgerAccount{
 							Name:      account,
@@ -381,6 +382,7 @@ func usage() {
 func main() {
 	accountMapFile := flag.String("account-map", "account-map.json", "Read account map from file")
 	verbose := flag.Bool("v", false, "Be verbose")
+	noVAT := flag.Bool("novat", false, "Disable VAT calculation")
 	flag.Parse()
 	if flag.NArg() < 1 {
 		usage()
@@ -389,7 +391,7 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	if err := wioToLedger(*verbose, accountMap, flag.Args()); err != nil {
+	if err := wioToLedger(*verbose, *noVAT, accountMap, flag.Args()); err != nil {
 		fatal(err)
 	}
 }

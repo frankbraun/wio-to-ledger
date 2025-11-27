@@ -26,6 +26,9 @@ wio-to-ledger -account-map custom-map.json statement.csv
 
 # Run with verbose output (shows intermediate processing)
 wio-to-ledger -v statement.csv
+
+# Disable VAT calculation for all transactions
+wio-to-ledger -novat statement.csv
 ```
 
 ## Architecture
@@ -51,7 +54,7 @@ The entire application logic resides in `cmd/wio-to-ledger/wio-to-ledger.go`. Th
 
 ### VAT Handling
 
-The tool splits 5% UAE VAT from certain outgoing transactions (fees, subscriptions) into separate `Liabilities:VAT` postings. The VAT calculation applies to amounts that include VAT, extracting the base amount and tax separately.
+The tool splits 5% UAE VAT from certain outgoing transactions (fees, subscriptions) into separate `Liabilities:VAT` postings. The VAT calculation applies to amounts that include VAT, extracting the base amount and tax separately. Use the `-novat` flag to disable VAT calculation entirely and treat all transactions as simple entries without VAT splitting.
 
 ### Account Structure
 
